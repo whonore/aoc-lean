@@ -1,3 +1,12 @@
--- This module serves as the root of the `Aoc` library.
--- Import modules here that should be built as part of the library.
-import Aoc.Basic
+module
+
+import Aoc.Day01
+
+namespace Aoc
+
+public def go (day : String) (part : String) (input : String) : IO UInt32 :=
+  match day with
+  | "1" => Aoc.Day01.go part input
+  | _ => do
+    IO.eprintln s!"Unrecognized day: {day}"
+    pure 1
