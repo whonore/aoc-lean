@@ -63,3 +63,14 @@ public def go (input : String) : Nat :=
 
 /-- info: 103 -/
 #guard_msgs in #eval go "roygbvroygbvroygbv"
+
+theorem reorder'_permutation : List.Perm (prog ++ prog') (reorder' prog prog' cur) := by
+  fun_induction (reorder' prog prog' cur) with
+  | case1 => grind
+  | case2 prog _ _ _ next _ _ _ _ =>
+    suffices prog = prog.take next ++ prog[next] :: prog.drop (next + 1) by grind
+    simp [List.take_append_drop, List.getElem_cons_drop]
+
+theorem reorder_permutation : List.Perm prog (reorder prog) := by
+  suffices _ : List.Perm (prog ++ []) (reorder prog) by grind
+  apply reorder'_permutation
